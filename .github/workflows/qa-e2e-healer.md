@@ -20,12 +20,16 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@b60602f407add3347f775225585b9ee951a73654
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@241d9af5c7edcf869a5acc3e10e96b6138404ed4
 network:
   allowed: [defaults, github, node]
 tools:
   github:
     toolsets: [default, actions]
+    # El agente sigue filtrado por integridad (repos públicos: approved). Solo se desactiva el proxy
+    # para los gh de pre-agent-steps, que descargan la evidencia como datos; con él quedaban colgados.
+    min-integrity: approved
+    integrity-proxy: false
   # La app corre en localhost dentro del runner; la red externa la limita «network».
   playwright:
     browsers: [chromium]
