@@ -10,15 +10,16 @@ if: ${{ !startsWith(github.head_ref, 'banco/') || startsWith(github.head_ref, 'b
 permissions:
   contents: read
   pull-requests: read
+  issues: read
   actions: read
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@890e64125d58f9abc1a754d071b97218de38a98c
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@890e64125d58f9abc1a754d071b97218de38a98c
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@890e64125d58f9abc1a754d071b97218de38a98c
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@890e64125d58f9abc1a754d071b97218de38a98c
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@890e64125d58f9abc1a754d071b97218de38a98c
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
 network:
   allowed: [defaults, github, "mcp.atlassian.com"]
 tools:
@@ -29,6 +30,8 @@ tools:
 mcp-servers:
   atlassian:
     url: "https://mcp.atlassian.com/v1/mcp"
+    # Opcional: sin ROVO_MCP_TOKEN el agente sigue sin la historia de Jira.
+    required: false
     headers:
       Authorization: "Basic ${{ secrets.ROVO_MCP_TOKEN }}"
 safe-outputs:
@@ -46,7 +49,6 @@ evals:
     question: "¿La salida incluye un comentario que lista criterios cubiertos y pendientes?"
   - id: sin_pr_si_no_hay_logica
     question: "Si el PR no cambiaba lógica de producción, ¿la salida muestra que no se creó un pull request? Responda UNKNOWN si sí cambiaba lógica."
-
 ---
 
 # Agente de brechas de pruebas

@@ -15,10 +15,11 @@ permissions:
   contents: read
   actions: read
   pull-requests: read
+  issues: read
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-diagnostico-certificacion@890e64125d58f9abc1a754d071b97218de38a98c
+  - HectorCastillo86/qa-platform/skills/qa-diagnostico-certificacion@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
 network:
   allowed: [defaults, github]
 tools:
@@ -37,7 +38,6 @@ evals:
     question: "¿El comentario evita proponer bajar umbrales, excluir archivos o desactivar controles?"
   - id: un_comentario
     question: "¿La salida contiene exactamente un comentario?"
-
 ---
 
 # Explicador de fallas de certificación
