@@ -20,7 +20,7 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@241d9af5c7edcf869a5acc3e10e96b6138404ed4
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@3660f74145c9134d90f5839d7eb5acc6dafcfe48
 network:
   allowed: [defaults, github, node]
 tools:

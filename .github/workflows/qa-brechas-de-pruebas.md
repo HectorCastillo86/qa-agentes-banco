@@ -15,11 +15,11 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@241d9af5c7edcf869a5acc3e10e96b6138404ed4
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@241d9af5c7edcf869a5acc3e10e96b6138404ed4
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@241d9af5c7edcf869a5acc3e10e96b6138404ed4
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@241d9af5c7edcf869a5acc3e10e96b6138404ed4
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@241d9af5c7edcf869a5acc3e10e96b6138404ed4
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@3660f74145c9134d90f5839d7eb5acc6dafcfe48
 network:
   allowed: [defaults, github, "mcp.atlassian.com"]
 tools:
@@ -34,6 +34,20 @@ mcp-servers:
     required: false
     headers:
       Authorization: "Basic ${{ secrets.ROVO_MCP_TOKEN }}"
+# Dependencias de pruebas instaladas antes del agente: el sandbox no permite instalar paquetes.
+# Sin scripts de instalación del PR (--ignore-scripts; pytest en un venv aparte).
+pre-agent-steps:
+  - name: Dependencias de pruebas
+    run: |
+      set -u
+      if [ -f pyproject.toml ] || [ -f requirements.txt ]; then
+        python3 -m venv /tmp/gh-aw/venv && /tmp/gh-aw/venv/bin/pip install -q pytest pytest-cov || true
+      fi
+      for d in . web; do
+        if [ -f "$d/package-lock.json" ]; then
+          (cd "$d" && npm ci --ignore-scripts --no-audit --no-fund) || true
+        fi
+      done
 safe-outputs:
   create-pull-request:
     title-prefix: "QA: "
@@ -73,7 +87,8 @@ Aplica la skill de pruebas del stack de cada archivo (`qa-pruebas-java`, `qa-pru
    - cada línea nueva sin cubrir que tenga lógica (ignora getters, DTO y configuración);
    - cada criterio de aceptación que no tenga una prueba que lo verifique.
    Usa nombres de prueba en el idioma del repo que describan el comportamiento.
-4. Ejecuta las pruebas tres veces con el comando del stack. Descarta cualquier prueba que falle
+4. Ejecuta las pruebas tres veces con el comando del stack (en Python, `/tmp/gh-aw/venv/bin/python -m pytest`;
+   las dependencias ya están instaladas, no intentes instalar paquetes). Descarta cualquier prueba que falle
    o sea inestable. Nunca debilites una aserción para que pase.
 5. Cada prueba nueva debe fallar si se rompe la lógica que cubre: la suite de mutación del PR
    mide exactamente eso. Prefiere aserciones sobre valores concretos y casos límite a verificar
