@@ -11,12 +11,11 @@ if: ${{ github.event.label.name == 'qa-e2e-generar' && (!startsWith(github.head_
 permissions:
   contents: read
   pull-requests: read
-  issues: read
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@365ab27cf92eb14b6281b7e9ef2fa6ee0e310a4a
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@0515b85c3f736fba8f2313f8daad7ef2d4509873
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@0515b85c3f736fba8f2313f8daad7ef2d4509873
 network:
   allowed: [defaults, github, node, "mcp.atlassian.com"]
 tools:
@@ -30,8 +29,6 @@ tools:
 mcp-servers:
   atlassian:
     url: "https://mcp.atlassian.com/v1/mcp"
-    # Opcional: sin ROVO_MCP_TOKEN el agente sigue sin la historia de Jira.
-    required: false
     headers:
       Authorization: "Basic ${{ secrets.ROVO_MCP_TOKEN }}"
 safe-outputs:
@@ -49,6 +46,7 @@ evals:
     question: "¿Las pruebas de la salida incluyen una verificación de accesibilidad con axe?"
   - id: sin_pr_sin_escenarios
     question: "Si no había escenarios @front, ¿la salida muestra que no se creó un pull request? Responda UNKNOWN si había escenarios @front."
+
 ---
 
 # Generador de pruebas E2E
