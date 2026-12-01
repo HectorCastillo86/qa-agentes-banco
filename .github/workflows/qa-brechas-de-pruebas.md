@@ -14,11 +14,11 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@main
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@main
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@main
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@main
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@main
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@890e64125d58f9abc1a754d071b97218de38a98c
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@890e64125d58f9abc1a754d071b97218de38a98c
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@890e64125d58f9abc1a754d071b97218de38a98c
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@890e64125d58f9abc1a754d071b97218de38a98c
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@890e64125d58f9abc1a754d071b97218de38a98c
 network:
   allowed: [defaults, github, "mcp.atlassian.com"]
 tools:
