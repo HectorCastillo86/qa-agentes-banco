@@ -16,10 +16,11 @@ permissions:
   contents: read
   actions: read
   pull-requests: read
+  issues: read
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@0515b85c3f736fba8f2313f8daad7ef2d4509873
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@19894cbe5796e9b79db3517871ae443f23bef3a2
 network:
   allowed: [defaults, github, node]
 tools:
@@ -46,7 +47,6 @@ evals:
     question: "Si la falla era de comportamiento, ¿la salida la reporta como posible defecto sin crear un pull request? Responda UNKNOWN si la falla era de localizador o espera."
   - id: sin_esperas_fijas
     question: "¿La salida muestra que no se agregaron esperas fijas, test.skip, test.fixme ni reintentos?"
-
 ---
 
 # Reparador de pruebas E2E
