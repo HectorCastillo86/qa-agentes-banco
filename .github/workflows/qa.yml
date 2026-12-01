@@ -1,4 +1,4 @@
-# Generado por Action Factory (HectorCastillo86/qa-platform@3660f74145c9134d90f5839d7eb5acc6dafcfe48). Toda la lógica vive en la plataforma.
+# Generado por Action Factory (HectorCastillo86/qa-platform@a2ad8ed030359670ae33b9382dce817874eba5d6). Toda la lógica vive en la plataforma.
 name: qa-certificacion
 
 on:
@@ -19,9 +19,9 @@ permissions:
 
 jobs:
   plan:
-    uses: HectorCastillo86/qa-platform/.github/workflows/plan.yml@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+    uses: HectorCastillo86/qa-platform/.github/workflows/plan.yml@a2ad8ed030359670ae33b9382dce817874eba5d6
     with:
-      platform-ref: 3660f74145c9134d90f5839d7eb5acc6dafcfe48
+      platform-ref: a2ad8ed030359670ae33b9382dce817874eba5d6
     secrets:
       QA_PLATFORM_TOKEN: ${{ secrets.QA_PLATFORM_TOKEN }}
 
@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         suite: ${{ fromJson(needs.plan.outputs.suites) }}
-    uses: HectorCastillo86/qa-platform/.github/workflows/suite.yml@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+    uses: HectorCastillo86/qa-platform/.github/workflows/suite.yml@a2ad8ed030359670ae33b9382dce817874eba5d6
     with:
       suite: ${{ matrix.suite }}
       stacks: ${{ needs.plan.outputs.stacks }}
@@ -39,7 +39,7 @@ jobs:
       toolchain: ${{ needs.plan.outputs.toolchain }}
       base-ref: ${{ needs.plan.outputs.base_ref }}
       risk-level: ${{ needs.plan.outputs.risk_level }}
-      platform-ref: 3660f74145c9134d90f5839d7eb5acc6dafcfe48
+      platform-ref: a2ad8ed030359670ae33b9382dce817874eba5d6
     secrets:
       QA_PLATFORM_TOKEN: ${{ secrets.QA_PLATFORM_TOKEN }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -47,27 +47,27 @@ jobs:
 
   cobertura:
     needs: plan
-    uses: HectorCastillo86/qa-platform/.github/workflows/coverage-gate.yml@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+    uses: HectorCastillo86/qa-platform/.github/workflows/coverage-gate.yml@a2ad8ed030359670ae33b9382dce817874eba5d6
     with:
       stacks: ${{ needs.plan.outputs.stacks }}
       stack-names: ${{ needs.plan.outputs.stack_names }}
       toolchain: ${{ needs.plan.outputs.toolchain }}
       base-ref: ${{ needs.plan.outputs.base_ref }}
       head-ref: ${{ needs.plan.outputs.head_ref }}
-      platform-ref: 3660f74145c9134d90f5839d7eb5acc6dafcfe48
+      platform-ref: a2ad8ed030359670ae33b9382dce817874eba5d6
     secrets:
       QA_PLATFORM_TOKEN: ${{ secrets.QA_PLATFORM_TOKEN }}
 
   certificar:
     needs: [plan, suites, cobertura]
     if: always()
-    uses: HectorCastillo86/qa-platform/.github/workflows/certify.yml@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+    uses: HectorCastillo86/qa-platform/.github/workflows/certify.yml@a2ad8ed030359670ae33b9382dce817874eba5d6
     with:
       suites: ${{ needs.plan.outputs.suites || '[]' }}
       jira-key: ${{ needs.plan.outputs.jira_key }}
       head-ref: ${{ needs.plan.outputs.head_ref }}
       upstream-failed: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-      platform-ref: 3660f74145c9134d90f5839d7eb5acc6dafcfe48
+      platform-ref: a2ad8ed030359670ae33b9382dce817874eba5d6
     secrets:
       QA_PLATFORM_TOKEN: ${{ secrets.QA_PLATFORM_TOKEN }}
       JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}

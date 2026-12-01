@@ -15,8 +15,8 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@3660f74145c9134d90f5839d7eb5acc6dafcfe48
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@3660f74145c9134d90f5839d7eb5acc6dafcfe48
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@a2ad8ed030359670ae33b9382dce817874eba5d6
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@a2ad8ed030359670ae33b9382dce817874eba5d6
 network:
   allowed: [defaults, github, node, "mcp.atlassian.com"]
 tools:
@@ -47,9 +47,6 @@ pre-agent-steps:
         if [ -f "$d/package-lock.json" ]; then
           (cd "$d" && npm ci --ignore-scripts --no-audit --no-fund) || true
         fi
-      done
-      for d in . web; do
-        if [ -f "$d/node_modules/.bin/playwright" ]; then (cd "$d" && npx playwright install chromium) || true; fi
       done
 safe-outputs:
   create-pull-request:
@@ -97,8 +94,8 @@ Aplica las skills `qa-casos-gherkin` (leer escenarios) y `qa-e2e-playwright` (es
    - Esperas por estado (`expect(...).toBeVisible()`), nunca `waitForTimeout`.
    - Una verificación de accesibilidad con `@axe-core/playwright` en cada página nueva.
    - Etiqueta `@smoke` solo en el camino feliz principal.
-5. Ejecuta `npx playwright test e2e/<clave>` tres veces (las dependencias y Chromium ya están
-   instalados; no intentes instalar paquetes). Conserva solo las pruebas que pasan las tres.
+5. Ejecuta `npx playwright test e2e/<clave>` tres veces (las dependencias ya están instaladas y
+   Chromium lo provee gh-aw; no intentes instalar paquetes). Conserva solo las pruebas que pasan las tres.
 6. Abre un PR hacia la rama de este PR con el plan y las pruebas, y comenta un resumen que empiece
    con `### Pruebas E2E generadas`: escenarios cubiertos, pendientes y por qué. Termina el
    comentario con esta línea:
