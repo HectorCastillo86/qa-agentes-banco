@@ -15,8 +15,8 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@19894cbe5796e9b79db3517871ae443f23bef3a2
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@19894cbe5796e9b79db3517871ae443f23bef3a2
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@b60602f407add3347f775225585b9ee951a73654
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@b60602f407add3347f775225585b9ee951a73654
 network:
   allowed: [defaults, github, node, "mcp.atlassian.com"]
 tools:
@@ -38,6 +38,9 @@ safe-outputs:
   create-pull-request:
     title-prefix: "QA E2E: "
     labels: [qa-agente]
+    # El PR hijo apunta a la rama del PR revisado: gh-aw exige declarar las bases permitidas.
+    allowed-base-branches: ["feature/**", "fix/**", "bugfix/**", "hotfix/**", "release/**", "develop", "main",
+                            "qa/**", "copilot/**", "agent/**", "dependabot/**", "banco/**"]
   add-comment:
 # Evals de gh-aw: un juez responde SÍ/NO sobre la salida del agente; el banco y la plataforma las miden.
 evals:
