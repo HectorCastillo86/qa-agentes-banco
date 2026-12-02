@@ -18,9 +18,12 @@ permissions:
   pull-requests: read
   issues: read
 engine: copilot
+# Historia completa: con la copia superficial el PR hijo fallaba al empaquetar el parche.
+checkout:
+  fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@a2ad8ed030359670ae33b9382dce817874eba5d6
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@4bc6bca3453d5652b241242e290eff5057deaa19
 network:
   allowed: [defaults, github, node]
 tools:

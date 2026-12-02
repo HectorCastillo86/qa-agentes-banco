@@ -13,13 +13,16 @@ permissions:
   issues: read
   actions: read
 engine: copilot
+# Historia completa: con la copia superficial el PR hijo fallaba al empaquetar el parche.
+checkout:
+  fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@a2ad8ed030359670ae33b9382dce817874eba5d6
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@a2ad8ed030359670ae33b9382dce817874eba5d6
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@a2ad8ed030359670ae33b9382dce817874eba5d6
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@a2ad8ed030359670ae33b9382dce817874eba5d6
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@a2ad8ed030359670ae33b9382dce817874eba5d6
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@4bc6bca3453d5652b241242e290eff5057deaa19
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@4bc6bca3453d5652b241242e290eff5057deaa19
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@4bc6bca3453d5652b241242e290eff5057deaa19
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@4bc6bca3453d5652b241242e290eff5057deaa19
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@4bc6bca3453d5652b241242e290eff5057deaa19
 network:
   allowed: [defaults, github, "mcp.atlassian.com"]
 tools:
