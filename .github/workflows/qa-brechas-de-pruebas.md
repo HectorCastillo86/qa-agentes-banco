@@ -18,11 +18,11 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@72a992c29c84496c29c1197117f7e8cba07a8d31
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@72a992c29c84496c29c1197117f7e8cba07a8d31
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@72a992c29c84496c29c1197117f7e8cba07a8d31
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@72a992c29c84496c29c1197117f7e8cba07a8d31
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@72a992c29c84496c29c1197117f7e8cba07a8d31
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@6f428b2d53d4dd189ab708ed1517983a9936c5f9
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@6f428b2d53d4dd189ab708ed1517983a9936c5f9
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@6f428b2d53d4dd189ab708ed1517983a9936c5f9
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@6f428b2d53d4dd189ab708ed1517983a9936c5f9
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@6f428b2d53d4dd189ab708ed1517983a9936c5f9
 network:
   allowed: [defaults, github, "mcp.atlassian.com"]
 tools:
