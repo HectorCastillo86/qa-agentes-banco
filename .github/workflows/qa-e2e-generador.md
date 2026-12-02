@@ -18,8 +18,8 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@1c863eed4c29a784a12120bc8e523ca588a50f5f
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@1c863eed4c29a784a12120bc8e523ca588a50f5f
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@72a992c29c84496c29c1197117f7e8cba07a8d31
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@72a992c29c84496c29c1197117f7e8cba07a8d31
 network:
   allowed: [defaults, github, node, "mcp.atlassian.com"]
 tools:
@@ -100,11 +100,13 @@ Aplica las skills `qa-casos-gherkin` (leer escenarios) y `qa-e2e-playwright` (es
    convenciones de las pruebas que ya existen (fixtures, page objects, nombres).
    - Localizadores por rol, etiqueta o texto visible (`getByRole`, `getByLabel`); nunca CSS frágil.
    - Esperas por estado (`expect(...).toBeVisible()`), nunca `waitForTimeout`.
-   - Una verificación de accesibilidad con `@axe-core/playwright` en cada página nueva.
+   - En cada archivo de pruebas, una verificación de accesibilidad con `AxeBuilder` de
+     `@axe-core/playwright` sobre la página que prueba.
    - Etiqueta `@smoke` solo en el camino feliz principal.
 5. Ejecuta `PLAYWRIGHT_BROWSERS_PATH=/tmp/gh-aw/ms-playwright npx playwright test e2e/<clave>` tres veces (las dependencias y Chromium ya están
    instalados; no intentes instalar paquetes). Conserva solo las pruebas que pasan las tres.
-6. Abre un PR hacia la rama de este PR con el plan y las pruebas, y comenta un resumen que empiece
+6. Abre un PR hacia la rama de este PR, desde una rama nueva `qa-e2e/<clave>` (nunca con el nombre de
+   la rama de este PR como prefijo), con el plan y las pruebas, y comenta un resumen que empiece
    con `### Pruebas E2E generadas`: escenarios cubiertos, pendientes y por qué. Termina el
    comentario con esta línea:
    _¿Te sirvió? Reacciona 👍 o 👎 a este comentario: la plataforma mide la utilidad de cada agente._

@@ -18,11 +18,11 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@1c863eed4c29a784a12120bc8e523ca588a50f5f
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@1c863eed4c29a784a12120bc8e523ca588a50f5f
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@1c863eed4c29a784a12120bc8e523ca588a50f5f
-  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@1c863eed4c29a784a12120bc8e523ca588a50f5f
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@1c863eed4c29a784a12120bc8e523ca588a50f5f
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-java@72a992c29c84496c29c1197117f7e8cba07a8d31
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-python@72a992c29c84496c29c1197117f7e8cba07a8d31
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-angular@72a992c29c84496c29c1197117f7e8cba07a8d31
+  - HectorCastillo86/qa-platform/skills/qa-pruebas-mutacion@72a992c29c84496c29c1197117f7e8cba07a8d31
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@72a992c29c84496c29c1197117f7e8cba07a8d31
 network:
   allowed: [defaults, github, "mcp.atlassian.com"]
 tools:
@@ -97,7 +97,8 @@ Aplica la skill de pruebas del stack de cada archivo (`qa-pruebas-java`, `qa-pru
    mide exactamente eso. Prefiere aserciones sobre valores concretos y casos límite a verificar
    solo que «no lanza excepción».
 6. Si quedan pruebas útiles, abre un pull request hacia la rama de este PR con el título
-   `pruebas para <CLAVE>`. Si el PR no agrega ni cambia lógica de producción (solo documentación,
+   `pruebas para <CLAVE>`, desde una rama nueva `qa/pruebas-<clave>` (nunca uses el nombre de la
+   rama de este PR como prefijo: gh-aw lo rechaza como dependencia circular). Si el PR no agrega ni cambia lógica de producción (solo documentación,
    configuración o pruebas), no abras un PR.
 7. Comenta en el PR un resumen breve que empiece con la línea `### Brechas de pruebas`: criterios
    cubiertos, criterios pendientes y riesgos que no se pudieron probar automáticamente. Termina el
