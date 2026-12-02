@@ -18,8 +18,8 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@4bc6bca3453d5652b241242e290eff5057deaa19
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@4bc6bca3453d5652b241242e290eff5057deaa19
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@ae6383d17f8cdd9b98887cd26d32e35011522fb2
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@ae6383d17f8cdd9b98887cd26d32e35011522fb2
 network:
   allowed: [defaults, github, node, "mcp.atlassian.com"]
 tools:
@@ -49,6 +49,11 @@ pre-agent-steps:
       for d in . web; do
         if [ -f "$d/package-lock.json" ]; then
           (cd "$d" && npm ci --ignore-scripts --no-audit --no-fund) || true
+        fi
+        # @playwright/test usa su propia versión de Chromium, distinta de la que provee
+        # tools.playwright para el navegador del agente (gh aw compile lo advierte, es intencional).
+        if [ -x "$d/node_modules/.bin/playwright" ]; then
+          (cd "$d" && npx playwright install chromium --only-shell) || true
         fi
       done
 safe-outputs:
@@ -97,8 +102,8 @@ Aplica las skills `qa-casos-gherkin` (leer escenarios) y `qa-e2e-playwright` (es
    - Esperas por estado (`expect(...).toBeVisible()`), nunca `waitForTimeout`.
    - Una verificación de accesibilidad con `@axe-core/playwright` en cada página nueva.
    - Etiqueta `@smoke` solo en el camino feliz principal.
-5. Ejecuta `npx playwright test e2e/<clave>` tres veces (las dependencias ya están instaladas y
-   Chromium lo provee gh-aw; no intentes instalar paquetes). Conserva solo las pruebas que pasan las tres.
+5. Ejecuta `npx playwright test e2e/<clave>` tres veces (las dependencias y Chromium ya están
+   instalados; no intentes instalar paquetes). Conserva solo las pruebas que pasan las tres.
 6. Abre un PR hacia la rama de este PR con el plan y las pruebas, y comenta un resumen que empiece
    con `### Pruebas E2E generadas`: escenarios cubiertos, pendientes y por qué. Termina el
    comentario con esta línea:
