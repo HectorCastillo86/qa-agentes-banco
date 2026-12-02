@@ -14,7 +14,7 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-revision-practicas@ae6383d17f8cdd9b98887cd26d32e35011522fb2
+  - HectorCastillo86/qa-platform/skills/qa-revision-practicas@1c863eed4c29a784a12120bc8e523ca588a50f5f
 network:
   allowed: [defaults, github]
 tools:
@@ -52,6 +52,8 @@ Evalúa:
 
 Publica un único comentario que empiece con `### Revisión de buenas prácticas` y tenga una tabla
 `Severidad | Archivo:línea | Hallazgo | Sugerencia` (máximo 10 filas).
+La línea es la del archivo en la rama del PR, no la posición dentro del diff: abre el archivo y
+verifica que esa línea contenga el código del hallazgo antes de escribirla.
 Usa severidad Alta solo cuando hay riesgo real de falla o de seguridad. No repitas lo que
 ya reportan Sonar, Semgrep o los linters. Si no hay hallazgos relevantes, no comentes.
 Termina el comentario con esta línea:
