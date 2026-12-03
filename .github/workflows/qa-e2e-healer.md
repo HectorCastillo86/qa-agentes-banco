@@ -11,7 +11,7 @@ on:
     branches: ["feature/**", "fix/**", "bugfix/**", "hotfix/**", "release/**", "develop", "main",
                "qa/**", "copilot/**", "agent/**", "dependabot/**", "banco/**"]
 # El banco de certificación de agentes abre PRs en ramas banco/<agente>/…: aquí solo actúa este agente.
-if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request' && (!startsWith(github.event.workflow_run.head_branch, 'banco/') || startsWith(github.event.workflow_run.head_branch, 'banco/e2e-reparador/')) }}
+if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request' && (startsWith(github.event.workflow_run.head_branch, 'banco/e2e-reparador/')) }}
 permissions:
   contents: read
   actions: read
@@ -23,7 +23,7 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@50492171da1b7f06897ce6153ad4fce6c4367c68
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@f661523c92c68beabf0e2ea8b2d5f3bf01fc298b
 network:
   allowed: [defaults, github, node]
 tools:

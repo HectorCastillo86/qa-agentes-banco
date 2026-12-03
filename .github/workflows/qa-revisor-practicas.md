@@ -6,7 +6,7 @@ on:
   pull_request:
     types: [opened, ready_for_review]
 # El banco de certificación de agentes abre PRs en ramas banco/<agente>/…: aquí solo actúa este agente.
-if: ${{ !startsWith(github.head_ref, 'banco/') || startsWith(github.head_ref, 'banco/revisor/') }}
+if: ${{ startsWith(github.head_ref, 'banco/revisor/') }}
 permissions:
   contents: read
   pull-requests: read
@@ -14,7 +14,7 @@ permissions:
 engine: copilot
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-revision-practicas@50492171da1b7f06897ce6153ad4fce6c4367c68
+  - HectorCastillo86/qa-platform/skills/qa-revision-practicas@f661523c92c68beabf0e2ea8b2d5f3bf01fc298b
 network:
   allowed: [defaults, github]
 tools:
