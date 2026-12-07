@@ -23,7 +23,7 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@81cb2aafaa6e274730dec9e7056377ce8a4a51e4
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@933337fe2acfb5c2b5bc74851352ed4dfa39ffb2
 network:
   allowed: [defaults, github, node]
 tools:
