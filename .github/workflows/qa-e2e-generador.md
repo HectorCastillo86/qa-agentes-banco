@@ -18,8 +18,8 @@ checkout:
   fetch-depth: 0
 # Skills de qa-platform; gh aw compile fija la referencia a un commit.
 skills:
-  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@933337fe2acfb5c2b5bc74851352ed4dfa39ffb2
-  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@933337fe2acfb5c2b5bc74851352ed4dfa39ffb2
+  - HectorCastillo86/qa-platform/skills/qa-e2e-playwright@c9faa63cfc1ed38fcaf1ae7b16ee84cb51e16804
+  - HectorCastillo86/qa-platform/skills/qa-casos-gherkin@c9faa63cfc1ed38fcaf1ae7b16ee84cb51e16804
 network:
   allowed: [defaults, github, node, "mcp.atlassian.com"]
 tools:
