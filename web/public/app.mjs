@@ -16,3 +16,9 @@ form.addEventListener('submit', (evento) => {
     salida.dataset.estado = 'error';
   }
 });
+
+form.addEventListener('reset', () => {
+  salida.textContent = '';
+  delete salida.dataset.estado;
+  form.monto.focus();
+});
