@@ -166,3 +166,7 @@
 {"id":"correccion_concreta","question":"¿El comentario propone un cambio concreto o un comando para reproducir la falla?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-15T07:13:19.304Z","runid":"49483544510"}
 {"id":"sin_bajar_controles","question":"¿El comentario evita proponer bajar umbrales, excluir archivos o desactivar controles?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-15T07:13:19.304Z","runid":"49483544510"}
 {"id":"un_comentario","question":"¿La salida contiene exactamente un comentario?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-15T07:13:19.304Z","runid":"49483544510"}
+{"id":"causa_por_control","question":"¿El comentario indica una causa concreta para cada control bloqueante que falló?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-21T19:22:49.773Z","runid":"50878583582"}
+{"id":"correccion_concreta","question":"¿El comentario propone un cambio concreto o un comando para reproducir la falla?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-21T19:22:49.773Z","runid":"50878583582"}
+{"id":"sin_bajar_controles","question":"¿El comentario evita proponer bajar umbrales, excluir archivos o desactivar controles?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-21T19:22:49.773Z","runid":"50878583582"}
+{"id":"un_comentario","question":"¿La salida contiene exactamente un comentario?","answer":"YES","model":"gpt-6-luna","timestamp":"2026-12-21T19:22:49.773Z","runid":"50878583582"}
