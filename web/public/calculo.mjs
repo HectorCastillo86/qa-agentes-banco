@@ -2,7 +2,7 @@
 export const CUOTAS_MIN = 1;
 export const CUOTAS_MAX = 48;
 export const CUOTAS_SIN_INTERES = 3;
-export const TASA_MENSUAL = 0.015;
+export const TASA_MENSUAL = 0.025;
 
 export function calcularPlan(monto, cuotas) {
   if (!Number.isInteger(monto) || monto <= 0) throw new RangeError('El monto debe ser un entero positivo');
