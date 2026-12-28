@@ -15,7 +15,7 @@ def digito_verificador(cuerpo: int) -> str:
     while cuerpo > 0:
         suma += (cuerpo % 10) * factor
         cuerpo //= 10
-        factor = 2 if factor == 7 else factor + 1
+        factor = 2 if factor == 6 else factor + 1
     resto = 11 - suma % 11
     return {11: "0", 10: "K"}.get(resto, str(resto))
 
